@@ -1,0 +1,131 @@
+@media (max-width: 767px) {
+    .education {
+        box-shadow: 0 0 2px 2px rgb(232, 232, 232);
+        border-radius: 5px;
+        min-height: 5vh;
+        width: 100%;
+        padding-bottom: 2.5%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .title {
+        display: flex;
+        justify-content: flex-start;
+        align-items: baseline;
+        margin: 5% 5% 0 5%;
+    }
+
+    .profileIcon {
+        transform: scale(1.75);
+        margin-right: 4%;
+    }
+
+    .educationList {
+        margin: 3% 4%;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .educationItem {
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: #f9fafb;
+        border-left: 4px solid #10b981;
+    }
+
+    .educationName {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .educationDescription {
+        color: #6b7280;
+        margin: 0 0 0.75rem 0;
+        line-height: 1.5;
+        font-size: 0.875rem;
+    }
+
+    .dateTag {
+        background-color: #10b981;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+}
+
+@media (min-width: 767px) {
+    .education {
+        box-shadow: 0 0 2px 2px rgb(232, 232, 232);
+        border-radius: 5px;
+        min-height: 5vh;
+        width: 45%;
+        padding-bottom: 2.5%;
+        transition-duration: 0.25s;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .education:hover {
+        transform: scale(1.025);
+    }
+
+    .title {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin: 3.75% 5% 0 4.5%;
+    }
+
+    .title h3 {
+        position: relative;
+        top: 0.25rem;
+    }
+
+    .profileIcon {
+        transform: scale(1.75);
+        margin-right: 3.5%;
+        position: relative;
+        top: 0.2rem;
+    }
+
+    .educationList {
+        margin: 3% 4%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .educationItem {
+        padding: 1.5rem;
+        border-radius: 8px;
+        background-color: #f9fafb;
+        border-left: 4px solid #10b981;
+    }
+
+    .educationName {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .educationDescription {
+        color: #6b7280;
+        margin: 0 0 0.75rem 0;
+    }
+
+    .dateTag {
+        background-color: #10b981;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+}

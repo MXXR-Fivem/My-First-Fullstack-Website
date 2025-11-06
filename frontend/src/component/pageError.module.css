@@ -1,0 +1,69 @@
+.errorContainer {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.topBar {
+	position: absolute;
+	left: 16px;
+	display: flex;
+	align-items: center;
+	margin-top: 0.50%;
+	margin-left: 0.25%;
+}
+
+.schoolLink {
+	color: #0845b8ff;
+	font-weight: 600;
+	text-decoration: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.errorContent {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	flex: 1;
+	padding: 20px;
+}
+
+.errorTitle {
+	margin-bottom: 12px;
+}
+
+.errorText {
+	font-size: 1.1rem;
+	color: #e74c3c;
+	margin-bottom: 20px;
+	text-align: center;
+}
+
+.retryButton {
+	background-color: #0845b8ff;
+	color: white;
+	border: none;
+	padding: 12px 24px;
+	border-radius: 5px;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+}
+
+.retryButton:hover {
+  	background-color: #0630a0;
+}
+
+@media (max-width: 768px) {
+	.errorContent {
+		padding: 16px;
+	}
+	
+	.errorText {
+		font-size: 1rem;
+	}
+}

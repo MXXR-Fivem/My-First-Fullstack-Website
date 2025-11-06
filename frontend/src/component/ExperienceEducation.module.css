@@ -1,0 +1,20 @@
+@media (max-width: 767px) {
+    .body {
+        width: 90%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2vh;
+    }
+}
+
+@media (min-width: 767px) {
+    .body {
+        width: 90%;
+        height: auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 3vh;
+    }
+}

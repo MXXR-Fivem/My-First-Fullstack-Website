@@ -1,0 +1,72 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+    ports:
+      - "3000:3000"
+    volumes: # instant reload (hot reload) https://dev.to/yuvraajsj18/enabling-hot-reloading-for-nextjs-in-docker-4k39
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on: # ne démarre pas avant le backend
+      - backend
+    networks:
+      - cvcreator-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend.Dockerfile
+    ports:
+      - "8000:80"
+    environment: # variable d'environnement .env pour le back
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=...
+      - DB_NAME=duocv
+    volumes: # pareil instant reload du back si modif côté php
+      - ./backend:/var/www/html
+    depends_on: # ne se lance que si :
+      db:
+        condition: service_healthy # la db est "healthy" (lancée)
+    networks:
+      - cvcreator-network
+
+  db:
+    image: mysql:8.0 # image officielle v8 https://hub.docker.com/_/mysql
+    environment: # pour le premier démarrage
+      MYSQL_ROOT_PASSWORD: ...
+      MYSQL_DATABASE: duocv
+    ports: # host la bdd au port 3036
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql # rendre les données persistantes même après redémarrage
+      - ./backend/db/init:/docker-entrypoint-initdb.d # initialiser la db avec le fichier sql dans ./backend/db/init au premier démarrage
+    # https://iamvickyav.medium.com/mysql-init-script-on-docker-compose-e53677102e48
+    healthcheck: # https://stackoverflow.com/questions/42567475/docker-compose-check-if-mysql-connection-is-ready
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"] # commandes à executer pour test
+      interval: 5s # toutes les 5 sec
+      retries: 5 # 5 essais max
+    networks:
+      - cvcreator-network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin # image officielle phpmyadmin https://hub.docker.com/r/phpmyadmin/phpmyadmin
+    environment: # https://hub.docker.com/r/phpmyadmin/phpmyadmin
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: ...
+    ports: # phpmyadmin accessible via http://localhost:8081
+      - "8081:80"
+    depends_on: # start après mysql
+      - db
+    networks:
+      - cvcreator-network
+
+volumes: # rendre persistantes les data de la db
+  db_data:
+
+networks: # réseau sur le quel il y a tous les services pour qu'ils communiquent
+  cvcreator-network:
